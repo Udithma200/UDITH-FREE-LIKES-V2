@@ -1,0 +1,266 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d1c">
+<title>UDITH FREE LIKES</title>
+<style>
+:root {
+  --bg:#080d1c;
+  --panel:#111b30;
+  --line:#263956;
+  --cyan:#36e0f0;
+  --blue:#557cff;
+  --green:#35d69b;
+  --muted:#9baac4;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;min-height:100vh;padding:25px 15px;
+  background:radial-gradient(ellipse at top,#172d56,transparent 60%),var(--bg);
+  color:#f5f8ff;font-family:Arial,sans-serif;
+  display:flex;justify-content:center;align-items:center
+}
+.container{width:100%;max-width:460px}
+.header{text-align:center;margin-bottom:23px}
+.logo{
+  width:70px;height:70px;border-radius:21px;
+  display:grid;place-items:center;margin:auto auto 13px;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  color:#07101e;font-size:30px;font-weight:900
+}
+h1{font-size:26px;margin:0;font-weight:900}
+h1 span{color:var(--cyan)}
+.subtitle{font-size:11px;color:var(--muted);margin-top:9px}
+.card{
+  background:rgba(17,27,48,.97);border:1px solid var(--line);
+  border-radius:21px;padding:22px;box-shadow:0 18px 50px #0008
+}
+.section-title{font-size:18px;font-weight:900;margin:0 0 8px}
+.description{font-size:12px;color:var(--muted);line-height:1.6;margin-bottom:22px}
+.slots{
+  background:#0a1428;border:1px solid var(--line);
+  border-radius:15px;padding:16px;margin-bottom:22px
+}
+.slots-top{display:flex;justify-content:space-between;align-items:center}
+.slots-label{font-size:11px;font-weight:800;color:var(--muted)}
+.live{font-size:10px;color:var(--green);font-weight:900}
+.slot-number{font-size:29px;font-weight:900;color:var(--cyan);margin-top:10px}
+.progress{height:8px;background:#263550;border-radius:20px;overflow:hidden;margin-top:12px}
+.progress-fill{height:100%;width:100%;background:linear-gradient(90deg,var(--cyan),var(--blue));transition:width .3s}
+.slot-info{display:flex;justify-content:space-between;font-size:10px;color:var(--muted);margin-top:9px}
+label{display:block;font-size:12px;font-weight:800;color:#cbd7ed;margin-bottom:9px}
+input,select{
+  width:100%;height:51px;border:1px solid var(--line);
+  border-radius:12px;padding:0 14px;background:#0b1426;
+  color:white;font-size:14px;margin-bottom:19px;outline:none
+}
+input:focus,select:focus{border-color:var(--cyan)}
+.send-btn{
+  width:100%;height:53px;border:0;border-radius:13px;
+  background:linear-gradient(110deg,var(--cyan),var(--blue));
+  color:#07101e;font-size:14px;font-weight:900;cursor:pointer
+}
+.send-btn:disabled{opacity:.55;cursor:not-allowed}
+.notice{
+  display:none;padding:13px;margin-top:16px;border-radius:12px;
+  background:#122343;border:1px solid var(--line);
+  font-size:12px;line-height:1.6;overflow-wrap:anywhere
+}
+.notice.show{display:block}
+.result{display:none;margin-top:21px}
+.result.show{display:block}
+.result-title{font-size:13px;font-weight:900;margin-bottom:12px}
+.result-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.result-box{
+  background:#0b1426;border:1px solid var(--line);
+  border-radius:12px;padding:13px 6px;text-align:center;min-width:0
+}
+.result-box span{display:block;color:var(--muted);font-size:9px;font-weight:800;margin-bottom:9px}
+.result-box strong{display:block;color:var(--cyan);font-size:17px;overflow-wrap:anywhere}
+.result-box:nth-child(2) strong{color:var(--green)}
+.vip{
+  display:flex;justify-content:center;align-items:center;
+  min-height:49px;margin-top:17px;border-radius:12px;
+  text-decoration:none;color:white;
+  background:linear-gradient(110deg,#7947d8,#b34dce);
+  font-size:12px;font-weight:900
+}
+.info{text-align:center;color:var(--muted);font-size:10px;line-height:1.9;margin-top:19px}
+.footer{text-align:center;color:#66758f;font-size:10px;margin-top:22px}
+@media(max-width:360px){
+ .card{padding:16px}.result-box strong{font-size:14px}h1{font-size:22px}
+}
+</style>
+</head>
+<body>
+<main class="container">
+<header class="header">
+  <div class="logo">U</div>
+  <h1>UDITH <span>FREE LIKES</span></h1>
+  <div class="subtitle">FREE FIRE DAILY LIKES SERVICE</div>
+</header>
+
+<section class="card">
+<h2 class="section-title">🔥 Get Free Likes</h2>
+<p class="description">Enter your Free Fire Player UID and receive your free likes.</p>
+
+<div class="slots">
+  <div class="slots-top">
+    <span class="slots-label">TODAY'S FREE SLOTS</span>
+    <span class="live">● LIVE</span>
+  </div>
+  <div class="slot-number" id="remaining">-- / 15</div>
+  <div class="progress"><div class="progress-fill" id="progress"></div></div>
+  <div class="slot-info">
+    <span id="used">Used: --</span>
+    <span id="left">Remaining: --</span>
+  </div>
+</div>
+
+<form id="likesForm">
+  <label for="uid">PLAYER UID</label>
+  <input id="uid" type="text" inputmode="numeric"
+    placeholder="Enter your Player UID" maxlength="20" required>
+
+  <label for="server">SELECT SERVER</label>
+  <select id="server">
+    <option value="SG">Singapore (SG)</option>
+  </select>
+
+  <button class="send-btn" id="sendBtn" type="submit">
+    ➤ SEND FREE LIKES
+  </button>
+</form>
+
+<div class="notice" id="notice" role="status"></div>
+
+<div class="result" id="apiResult">
+  <div class="result-title">✅ API RESULT</div>
+  <div class="result-grid">
+    <div class="result-box"><span>OLD LIKES</span><strong id="oldLikes">0</strong></div>
+    <div class="result-box"><span>LIKES ADDED</span><strong id="addedLikes">0</strong></div>
+    <div class="result-box"><span>NEW LIKES</span><strong id="newLikes">0</strong></div>
+  </div>
+</div>
+
+<a class="vip" href="https://likes.storeudith.workers.dev" target="_blank" rel="noopener">
+  💎 LIKES 200 SEND (VIP)
+</a>
+
+<div class="info">
+  Daily Limit: 15 Successful Claims<br>
+  One Claim Per UID and Device Each Service Day<br>
+  Daily Reset: 1:30 AM Sri Lanka Time
+</div>
+</section>
+<footer class="footer">© 2026 UDITH FREE LIKES · All Rights Reserved</footer>
+</main>
+
+<script>
+const form=document.getElementById("likesForm");
+const btn=document.getElementById("sendBtn");
+const notice=document.getElementById("notice");
+const result=document.getElementById("apiResult");
+const API="/api/send";
+const DAILY_LIMIT=15;
+
+let deviceId;
+try{
+  deviceId=localStorage.getItem("udith_v2_device_id");
+  if(!deviceId){
+    deviceId=crypto.randomUUID();
+    localStorage.setItem("udith_v2_device_id",deviceId);
+  }
+}catch(e){
+  deviceId=crypto.randomUUID();
+}
+
+function showNotice(message,error=false){
+  notice.textContent=message;
+  notice.style.borderColor=error?"#b94c65":"#31548a";
+  notice.style.background=error?"#351526":"#122343";
+  notice.classList.add("show");
+}
+
+function showResult(s){
+  const fields=["oldLikes","likesAdded","newLikes"];
+  const ids=["oldLikes","addedLikes","newLikes"];
+  for(let i=0;i<3;i++){
+    const value=s[fields[i]];
+    document.getElementById(ids[i]).textContent=
+      Number(value).toLocaleString();
+  }
+  result.classList.add("show");
+  result.style.display="block";
+}
+
+async function updateSlots(){
+  try{
+    const response=await fetch("/api/slots",{cache:"no-store"});
+    if(!response.ok)throw new Error("Slots unavailable");
+    const data=await response.json();
+    const remaining=Math.max(0,Math.min(DAILY_LIMIT,Number(data.remaining)));
+    const used=DAILY_LIMIT-remaining;
+    document.getElementById("remaining").textContent=remaining+" / "+DAILY_LIMIT;
+    document.getElementById("used").textContent="Used: "+used;
+    document.getElementById("left").textContent="Remaining: "+remaining;
+    document.getElementById("progress").style.width=(remaining/DAILY_LIMIT*100)+"%";
+    btn.disabled=remaining===0;
+  }catch(e){
+    document.getElementById("remaining").textContent="-- / 15";
+    document.getElementById("used").textContent="Used: --";
+    document.getElementById("left").textContent="Remaining: --";
+    document.getElementById("progress").style.width="0%";
+  }
+}
+
+form.addEventListener("submit",async e=>{
+  e.preventDefault();
+  const uid=document.getElementById("uid").value.trim();
+  const server=document.getElementById("server").value;
+  if(!/^[0-9]{6,20}$/.test(uid)){
+    showNotice("Please enter a valid numeric Player UID.",true);
+    return;
+  }
+  btn.disabled=true;
+  btn.textContent="PLEASE WAIT...";
+  notice.classList.remove("show");
+  result.classList.remove("show");
+  result.style.display="none";
+  try{
+    const response=await fetch(API,{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({uid,server,deviceId})
+    });
+    const data=await response.json().catch(()=>({}));
+    if(!response.ok){
+      showNotice(data.message||"Request failed. Please try again.",true);
+      return;
+    }
+    const s=data.likesSummary;
+    if(!s||![s.oldLikes,s.likesAdded,s.newLikes].every(v=>
+      Number.isSafeInteger(Number(v))&&Number(v)>=0
+    )){
+      showNotice("The API returned an incomplete likes result.",true);
+      return;
+    }
+    showResult(s);
+    showNotice(data.message||"Likes request completed successfully.");
+  }catch(e){
+    showNotice("Service connection error. Please try again.",true);
+  }finally{
+    btn.textContent="➤ SEND FREE LIKES";
+    btn.disabled=false;
+    await updateSlots();
+  }
+});
+
+updateSlots();
+setInterval(updateSlots,15000);
+</script>
+</body>
+</html>
