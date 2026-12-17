@@ -10,4 +10,4 @@ binding = "ASSETS"
 [[d1_databases]]
 binding = "DB"
 database_name = "udith-free-likes-db-v2"
-database_id = "PASTE_YOUR_D1_DATABASE_ID_HERE"
+database_id = "30741831-2ae5-4175-b46c-a5cfc53745fd"
